@@ -295,3 +295,24 @@ class NazlahRiwayatDLL:
             hasil.append(curr)
             curr = curr.next
         return hasil
+
+
+
+        #MODUL 4: BUBBLE SORT (NAMA Z-A) + SELECTION SORT (OMZET DESC) & FILE I/O
+# ==============================================================================
+class SitiAnalitikLaporan:
+    def siti_bubble_sort_menu(self, data):
+        # Mengurutkan daftar menu berdasarkan NAMA Z-A (Descending)
+        n = len(data)
+        i = 0
+        while i < n - 1:
+            j = 0
+            while j < n - i - 1:
+                if data[j].nama.lower() < data[j + 1].nama.lower():
+                    temp = data[j]
+                    data[j] = data[j + 1]
+                    data[j + 1] = temp
+                j = j + 1
+            i = i + 1
+
+   
