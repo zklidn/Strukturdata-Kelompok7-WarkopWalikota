@@ -177,3 +177,60 @@ class NazlahQueueDapur:
         self.tail = None
         self.counter_masuk = 0
 
+    def nazlah_enqueue(self, nama_pelanggan, rincian, total_harga, semua_makanan):
+        self.counter_masuk = self.counter_masuk + 1
+        node_baru = NazlahQueueNode(
+            self.counter_masuk, nama_pelanggan, rincian, total_harga, semua_makanan
+        )
+
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        elif semua_makanan:
+            # Pesanan khusus Makanan selalu masuk paling belakang (tail)
+            self.tail.next = node_baru
+            self.tail = node_baru
+        else:
+            # Pesanan yang ada Minuman didahulukan di depan pesanan All-Makanan
+            if self.head.semua_makanan:
+                node_baru.next = self.head
+                self.head = node_baru
+            else:
+                curr = self.head
+                while curr.next is not None and not curr.next.semua_makanan:
+                    curr = curr.next
+                node_baru.next = curr.next
+                curr.next = node_baru
+                if node_baru.next is None:
+                    self.tail = node_baru
+
+        return node_baru
+
+    def nazlah_dequeue(self):
+        if self.head is None:
+            return None
+        diproses = self.head
+        self.head = self.head.next
+        if self.head is None:
+            self.tail = None
+        diproses.next = None
+        return diproses
+
+    def nazlah_peek(self):
+        return self.head
+
+    def nazlah_tampilkan_antrean(self):
+        if self.head is None:
+            print("Antrean dapur kosong.")
+            return
+        print("\n=== ANTREAN DAPUR (HEAD -> TAIL) ===")
+        curr = self.head
+        posisi = 1
+        while curr is not None:
+            label = "ALL-MAKANAN" if curr.semua_makanan else "ADA MINUMAN"
+            print(
+                posisi, ". [#", curr.nomor_pesanan, "][", label, "]",
+                curr.nama_pelanggan, "|", curr.rincian, "| Rp", curr.total_harga
+            )
+            curr = curr.next
+            posisi = posisi + 1
