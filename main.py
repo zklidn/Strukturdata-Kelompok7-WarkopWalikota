@@ -1,3 +1,16 @@
+# ==============================================================================
+# PROYEK AKHIR STRUKTUR DATA — WARKOP WALIKOTA (KELOMPOK 7)
+# Pembagian Modul:
+# 1. Zulfikar : Modul 1 (Circular Singly Linked List + count_nodes + cari termahal)
+#               & Modul 3A (Stack Manual Undo Item)
+# 2. Nazlah   : Modul 2 (Queue Dapur: All-Makanan setelah Minuman selesai)
+#               & Modul 3B (Doubly Linked List Riwayat Struk)
+# 3. Siti     : Modul 4 (Bubble Sort Menu Nama Z-A + Selection Sort Omzet Desc
+#               + Simpan Laporan laporan_warkop_walikota.txt)
+# ==============================================================================
+
+
+
 # MODUL 1: CIRCULAR SINGLY LINKED LIST KATALOG MENU & STOK
 # ==============================================================================
 class ZulfikarMenuNode:
@@ -182,6 +195,7 @@ class NazlahQueueDapur:
 
     def nazlah_enqueue(self, nama_pelanggan, rincian, total_harga, semua_makanan):
         self.counter_masuk = self.counter_masuk + 1
+        
         node_baru = NazlahQueueNode(
             self.counter_masuk, nama_pelanggan, rincian, total_harga, semua_makanan
         )
