@@ -234,3 +234,64 @@ class NazlahQueueDapur:
             )
             curr = curr.next
             posisi = posisi + 1
+
+#MODUL 3B: DOUBLY LINKED LIST RIWAYAT STRUK LUNAS
+class NazlahStrukNode:
+    def __init__(self, nomor_pesanan, nama_pelanggan, rincian, total_harga):
+        self.nomor_pesanan = nomor_pesanan
+        self.nama_pelanggan = nama_pelanggan
+        self.rincian = rincian
+        self.total_harga = total_harga
+        self.prev = None
+        self.next = None
+
+
+class NazlahRiwayatDLL:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def nazlah_tambah_struk(self, nomor_pesanan, nama_pelanggan, rincian, total_harga):
+        node_baru = NazlahStrukNode(nomor_pesanan, nama_pelanggan, rincian, total_harga)
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            node_baru.prev = self.tail
+            self.tail.next = node_baru
+            self.tail = node_baru
+
+    def nazlah_navigasi_struk(self):
+        if self.head is None:
+            print("Belum ada riwayat struk lunas.")
+            return
+        curr = self.tail
+        while True:
+            print("\n--- STRUK LUNAS #", curr.nomor_pesanan, "---")
+            print("Pelanggan :", curr.nama_pelanggan)
+            print("Item      :", curr.rincian)
+            print("Total     : Rp", curr.total_harga)
+            print("[P] Sebelumnya | [N] Berikutnya | [K] Kembali")
+            pilih = input("Pilih navigasi: ").strip().upper()
+            if pilih == "P":
+                if curr.prev is not None:
+                    curr = curr.prev
+                else:
+                    print("Sudah berada di struk paling awal.")
+            elif pilih == "N":
+                if curr.next is not None:
+                    curr = curr.next
+                else:
+                    print("Sudah berada di struk paling baru.")
+            elif pilih == "K":
+                break
+            else:
+                print("Pilihan tidak valid.")
+
+    def nazlah_ke_list(self):
+        hasil = []
+        curr = self.head
+        while curr is not None:
+            hasil.append(curr)
+            curr = curr.next
+        return hasil
