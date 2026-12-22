@@ -1,0 +1,6 @@
+=== LAPORAN TUTUP KASIR WARKOP WALIKOTA (KELOMPOK 7) ===
+Diurutkan berdasarkan Omzet Terbesar (Selection Sort Manual)
+
+1. Struk #1 | siti | Jalangkote (isi 3) x3 | Rp 30000
+
+TOTAL OMZET HARIAN: Rp 30000

@@ -318,7 +318,7 @@ class SitiAnalitikLaporan:
                 j = j + 1
             i = i + 1
 
-def siti_selection_sort_omzet(self, data):
+    def siti_selection_sort_omzet(self, data):
         # Mengurutkan struk lunas berdasarkan OMZET TERBESAR (Descending)
         n = len(data)
         i = 0
@@ -335,7 +335,7 @@ def siti_selection_sort_omzet(self, data):
                 data[max_idx] = temp
             i = i + 1
 
-def siti_simpan_laporan(self, daftar_struk):
+    def siti_simpan_laporan(self, daftar_struk):
         if len(daftar_struk) > 1:
             self.siti_selection_sort_omzet(daftar_struk)
 
@@ -362,7 +362,6 @@ def siti_simpan_laporan(self, daftar_struk):
         f.write("\nTOTAL OMZET HARIAN: Rp " + str(total_omzet) + "\n")
         f.close()
         return total_omzet
-
 # ==============================================================================
 # PROGRAM UTAMA CLI
 # ==============================================================================
