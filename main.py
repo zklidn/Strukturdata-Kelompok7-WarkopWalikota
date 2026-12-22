@@ -315,4 +315,19 @@ class SitiAnalitikLaporan:
                 j = j + 1
             i = i + 1
 
-   
+def siti_selection_sort_omzet(self, data):
+        # Mengurutkan struk lunas berdasarkan OMZET TERBESAR (Descending)
+        n = len(data)
+        i = 0
+        while i < n - 1:
+            max_idx = i
+            j = i + 1
+            while j < n:
+                if data[j].total_harga > data[max_idx].total_harga:
+                    max_idx = j
+                j = j + 1
+            if max_idx != i:
+                temp = data[i]
+                data[i] = data[max_idx]
+                data[max_idx] = temp
+            i = i + 1
