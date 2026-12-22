@@ -105,6 +105,9 @@ class ZulfikarMenuCircularLL:
             if curr == self.head:
                 break
 
+# ==============================================================================
+# ZULFIKAR — MODUL 3A: STACK MANUAL FITUR UNDO ITEM
+# ==============================================================================
 
 class ZulfikarUndoNode:
     def __init__(self, kode_menu, nama_menu, kategori, qty, subtotal):
@@ -359,3 +362,155 @@ def siti_simpan_laporan(self, daftar_struk):
         f.write("\nTOTAL OMZET HARIAN: Rp " + str(total_omzet) + "\n")
         f.close()
         return total_omzet
+
+# ==============================================================================
+# PROGRAM UTAMA CLI
+# ==============================================================================
+def jalankan_program():
+    katalog = ZulfikarMenuCircularLL()
+    katalog.zulfikar_tambah_menu(104, "Kopi Susu Gula Aren", "Minuman", 15000, 10)
+    katalog.zulfikar_tambah_menu(102, "Es Teh Tarik", "Minuman", 12000, 8)
+    katalog.zulfikar_tambah_menu(107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5)
+    katalog.zulfikar_tambah_menu(101, "Jalangkote (isi 3)", "Makanan", 10000, 12)
+
+    keranjang_undo = ZulfikarUndoStack()
+    antrean_dapur = NazlahQueueDapur()
+    riwayat_struk = NazlahRiwayatDLL()
+    analitik = SitiAnalitikLaporan()
+
+    while True:
+        print("\n===========================================")
+        print("   WARKOP WALIKOTA — KASIR & DAPUR (K7)    ")
+        print("===========================================")
+        print("1. Tampilkan Katalog Menu")
+        print("2. Hitung Node Aktif & Cari Menu Termahal")
+        print("3. Urutkan Menu by Nama Z-A (Bubble Sort)")
+        print("4. Buat Pesanan & Fitur Undo Item")
+        print("5. Lihat Antrean Dapur")
+        print("6. Proses Antrean Dapur Terdepan (Dequeue)")
+        print("7. Navigasi Riwayat Struk Lunas (DLL)")
+        print("8. TUTUP KASIR (Selection Sort -> Laporan .txt)")
+        print("0. Keluar")
+
+        menu_pilih = input("Pilih menu: ").strip()
+
+        if menu_pilih == "1":
+            katalog.zulfikar_tampilkan_menu()
+
+        elif menu_pilih == "2":
+            jumlah = katalog.zulfikar_count_nodes()
+            termahal = katalog.zulfikar_cari_termahal()
+            print("Jumlah node menu aktif:", jumlah)
+            if termahal is not None:
+                print(
+                    "Menu termahal: [", termahal.kode, "]",
+                    termahal.nama, "- Rp", termahal.harga
+                )
+
+        elif menu_pilih == "3":
+            list_menu = katalog.zulfikar_ke_list()
+            if len(list_menu) > 1:
+                analitik.siti_bubble_sort_menu(list_menu)
+            print("\n=== MENU TERURUT NAMA Z-A (BUBBLE SORT) ===")
+            idx = 0
+            while idx < len(list_menu):
+                m = list_menu[idx]
+                print("[", m.kode, "]", m.nama, "| Rp", m.harga, "| Stok:", m.stok)
+                idx = idx + 1
+
+        elif menu_pilih == "4":
+            nama_pel = input("Nama pelanggan: ").strip()
+            if nama_pel == "":
+                nama_pel = "Pelanggan"
+            keranjang_undo.zulfikar_kosongkan()
+
+            while True:
+                katalog.zulfikar_tampilkan_menu()
+                print("\n[Kode Menu] Tambah Item | [U] Undo Terakhir | [S] Kirim ke Dapur | [B] Batal")
+                aksi = input("Input: ").strip().upper()
+
+                if aksi == "U":
+                    batal = keranjang_undo.zulfikar_pop()
+                    if batal is None:
+                        print("Tidak ada item untuk di-undo.")
+                    else:
+                        katalog.zulfikar_tambah_stok(batal.kode_menu, batal.qty)
+                        print("Undo berhasil:", batal.nama_menu, "x", batal.qty)
+
+                elif aksi == "S":
+                    if keranjang_undo.zulfikar_is_empty():
+                        print("Pesanan masih kosong.")
+                    else:
+                        rincian, total, semua_makanan = keranjang_undo.zulfikar_ke_ringkasan()
+                        node_q = antrean_dapur.nazlah_enqueue(
+                            nama_pel, rincian, total, semua_makanan
+                        )
+                        status = "ALL-MAKANAN (Belakang)" if node_q.semua_makanan else "ADA MINUMAN (Didahulukan)"
+                        print("Pesanan #", node_q.nomor_pesanan, "masuk antrean sebagai", status)
+                        keranjang_undo.zulfikar_kosongkan()
+                        break
+
+                elif aksi == "B":
+                    while not keranjang_undo.zulfikar_is_empty():
+                        batal = keranjang_undo.zulfikar_pop()
+                        katalog.zulfikar_tambah_stok(batal.kode_menu, batal.qty)
+                    print("Pesanan dibatalkan.")
+                    break
+
+                else:
+                    if aksi.isdigit():
+                        kode_in = int(aksi)
+                        item = katalog.zulfikar_cari_menu(kode_in)
+                        if item is None:
+                            print("Kode menu tidak ditemukan.")
+                        else:
+                            qty_str = input("Jumlah porsi: ").strip()
+                            if qty_str.isdigit() and int(qty_str) > 0:
+                                qty = int(qty_str)
+                                if katalog.zulfikar_kurangi_stok(kode_in, qty):
+                                    sub = item.harga * qty
+                                    keranjang_undo.zulfikar_push(
+                                        item.kode, item.nama, item.kategori, qty, sub
+                                    )
+                                    print("Ditambahkan:", item.nama, "x", qty)
+                                else:
+                                    print("Stok tidak mencukupi.")
+                            else:
+                                print("Jumlah harus angka > 0.")
+                    else:
+                        print("Input tidak valid.")
+
+        elif menu_pilih == "5":
+            antrean_dapur.nazlah_tampilkan_antrean()
+
+        elif menu_pilih == "6":
+            selesai = antrean_dapur.nazlah_dequeue()
+            if selesai is None:
+                print("Tidak ada antrean yang bisa diproses.")
+            else:
+                riwayat_struk.nazlah_tambah_struk(
+                    selesai.nomor_pesanan,
+                    selesai.nama_pelanggan,
+                    selesai.rincian,
+                    selesai.total_harga
+                )
+                print("Pesanan #", selesai.nomor_pesanan, "selesai & masuk riwayat struk lunas!")
+
+        elif menu_pilih == "7":
+            riwayat_struk.nazlah_navigasi_struk()
+
+        elif menu_pilih == "8":
+            daftar_struk = riwayat_struk.nazlah_ke_list()
+            total = analitik.siti_simpan_laporan(daftar_struk)
+            print("Laporan disimpan ke laporan_warkop_walikota.txt")
+            print("Total Omzet Harian: Rp", total)
+
+        elif menu_pilih == "0":
+            print("Program selesai.")
+            break
+        else:
+            print("Pilihan tidak valid.")
+
+
+if __name__ == "__main__":
+    jalankan_program()
