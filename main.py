@@ -104,6 +104,58 @@ class ZulfikarMenuCircularLL:
             curr = curr.next
             if curr == self.head:
                 break
+
+
+class ZulfikarUndoNode:
+    def __init__(self, kode_menu, nama_menu, kategori, qty, subtotal):
+        self.kode_menu = kode_menu
+        self.nama_menu = nama_menu
+        self.kategori = kategori
+        self.qty = qty
+        self.subtotal = subtotal
+        self.next = None
+
+
+class ZulfikarUndoStack:
+    def __init__(self):
+        self.top = None
+
+    def zulfikar_push(self, kode_menu, nama_menu, kategori, qty, subtotal):
+        node_baru = ZulfikarUndoNode(kode_menu, nama_menu, kategori, qty, subtotal)
+        node_baru.next = self.top
+        self.top = node_baru
+
+    def zulfikar_pop(self):
+        if self.top is None:
+            return None
+        diambil = self.top
+        self.top = self.top.next
+        diambil.next = None
+        return diambil
+
+    def zulfikar_kosongkan(self):
+        self.top = None
+
+    def zulfikar_is_empty(self):
+        return self.top is None
+
+    def zulfikar_ke_ringkasan(self):
+        # Mengembalikan (teks_ringkasan, total_harga, semua_makanan)
+        total = 0
+        teks = ""
+        semua_makanan = True
+        curr = self.top
+        while curr is not None:
+            if curr.kategori != "Makanan":
+                semua_makanan = False
+            bagian = curr.nama_menu + " x" + str(curr.qty)
+            if teks == "":
+                teks = bagian
+            else:
+                teks = bagian + ", " + teks
+            total = total + curr.subtotal
+            curr = curr.next
+        return teks, total, semua_makanan
             
             
         
