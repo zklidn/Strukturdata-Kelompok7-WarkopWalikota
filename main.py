@@ -331,3 +331,31 @@ def siti_selection_sort_omzet(self, data):
                 data[i] = data[max_idx]
                 data[max_idx] = temp
             i = i + 1
+
+def siti_simpan_laporan(self, daftar_struk):
+        if len(daftar_struk) > 1:
+            self.siti_selection_sort_omzet(daftar_struk)
+
+        total_omzet = 0
+        f = open("laporan_warkop_walikota.txt", "w")
+        f.write("=== LAPORAN TUTUP KASIR WARKOP WALIKOTA (KELOMPOK 7) ===\n")
+        f.write("Diurutkan berdasarkan Omzet Terbesar (Selection Sort Manual)\n\n")
+        if len(daftar_struk) == 0:
+            f.write("Tidak ada transaksi lunas hari ini.\n")
+        else:
+            idx = 0
+            while idx < len(daftar_struk):
+                s = daftar_struk[idx]
+                total_omzet = total_omzet + s.total_harga
+                baris = (
+                    str(idx + 1) + ". Struk #" + str(s.nomor_pesanan)
+                    + " | " + s.nama_pelanggan
+                    + " | " + s.rincian
+                    + " | Rp " + str(s.total_harga) + "\n"
+                )
+                f.write(baris)
+                idx = idx + 1
+
+        f.write("\nTOTAL OMZET HARIAN: Rp " + str(total_omzet) + "\n")
+        f.close()
+        return total_omzet
