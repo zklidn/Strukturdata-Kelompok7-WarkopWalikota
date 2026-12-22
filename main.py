@@ -195,7 +195,6 @@ class NazlahQueueDapur:
 
     def nazlah_enqueue(self, nama_pelanggan, rincian, total_harga, semua_makanan):
         self.counter_masuk = self.counter_masuk + 1
-        
         node_baru = NazlahQueueNode(
             self.counter_masuk, nama_pelanggan, rincian, total_harga, semua_makanan
         )
