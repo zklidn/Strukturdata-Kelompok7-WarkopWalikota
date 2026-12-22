@@ -21,3 +21,4 @@ Proyek Akhir Kelompok Mata Kuliah **Struktur Data (Python)** — Sistem Kasir & 
 2. Jalankan perintah:
    ```bash
    python main.py
+

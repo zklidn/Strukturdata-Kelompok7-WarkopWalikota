@@ -158,4 +158,22 @@ class ZulfikarUndoStack:
         return teks, total, semua_makanan
             
             
-        
+
+# MODUL 2: QUEUE ANTREAN DAPUR
+
+class NazlahQueueNode:
+    def __init__(self, nomor_pesanan, nama_pelanggan, rincian, total_harga, semua_makanan):
+        self.nomor_pesanan = nomor_pesanan
+        self.nama_pelanggan = nama_pelanggan
+        self.rincian = rincian
+        self.total_harga = total_harga
+        self.semua_makanan = semua_makanan
+        self.next = None
+
+
+class NazlahQueueDapur:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.counter_masuk = 0
+
