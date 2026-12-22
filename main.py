@@ -49,6 +49,61 @@ class ZulfikarMenuCircularLL:
         node = self.zulfikar_cari_menu(kode)
         if node is not None:
             node.stok = node.stok + jumlah
+    
+    def zulfikar_count_nodes(self):
+        # Menghitung jumlah node aktif pada Circular Singly Linked List
+        if self.head is None:
+            return 0
+        jumlah = 0
+        curr = self.head
+        while True:
+            jumlah = jumlah + 1
+            curr = curr.next
+            if curr == self.head:
+                break
+        return jumlah
+
+    def zulfikar_cari_termahal(self):
+        # Mencari node menu dengan harga satuan tertinggi
+        if self.head is None:
+            return None
+        termahal = self.head
+        curr = self.head.next
+        while curr != self.head:
+            if curr.harga > termahal.harga:
+                termahal = curr
+            curr = curr.next
+        return termahal
+
+    def zulfikar_ke_list(self):
+        hasil = []
+        if self.head is None:
+            return hasil
+        curr = self.head
+        while True:
+            hasil.append(curr)
+            curr = curr.next
+            if curr == self.head:
+                break
+        return hasil
+
+    def zulfikar_tampilkan_menu(self):
+        if self.head is None:
+            print("Katalog menu kosong.")
+            return
+        print("\n=== KATALOG MENU WARKOP WALIKOTA (CIRCULAR SLL) ===")
+        curr = self.head
+        while True:
+            print(
+                "[", curr.kode, "]",
+                curr.nama,
+                "|", curr.kategori,
+                "| Rp", curr.harga,
+                "| Stok:", curr.stok
+            )
+            curr = curr.next
+            if curr == self.head:
+                break
             
             
         
