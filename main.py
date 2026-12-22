@@ -25,3 +25,30 @@ class ZulfikarMenuCircularLL:
             curr = curr.next
         curr.next = node_baru
         node_baru.next = self.head
+        
+    def zulfikar_cari_menu(self, kode):
+        if self.head is None:
+            return None
+        curr = self.head
+        while True:
+            if curr.kode == kode:
+                return curr
+            curr = curr.next
+            if curr == self.head:
+                break
+        return None
+
+    def zulfikar_kurangi_stok(self, kode, jumlah):
+        node = self.zulfikar_cari_menu(kode)
+        if node is None or node.stok < jumlah:
+            return False
+        node.stok = node.stok - jumlah
+        return True
+
+    def zulfikar_tambah_stok(self, kode, jumlah):
+        node = self.zulfikar_cari_menu(kode)
+        if node is not None:
+            node.stok = node.stok + jumlah
+            
+            
+        
